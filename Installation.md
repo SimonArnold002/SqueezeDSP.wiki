@@ -8,7 +8,7 @@
 
 1. In LMS: **Settings → Manage Plugins**.
 2. At the foot of the page, under **Additional repositories**, add:
-   `https://raw.githubusercontent.com/SimonArnold002/SqueezeDSP/dev/repo.xml`
+   `https://raw.githubusercontent.com/SimonArnold002/SqueezeDSP/main/repo.xml`
 3. Press **Apply**. **Squeeze DSP (Gipsy SRC Version)** appears in the list. Tick it and press **Apply** again.
 4. Restart LMS when it asks.
 
