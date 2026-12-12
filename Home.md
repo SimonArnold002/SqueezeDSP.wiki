@@ -1,6 +1,6 @@
 **Squeeze DSP (Gipsy SRC Version)** provides room correction, equalisation and sample-rate conversion for Lyrion Music Server (LMS), set up per player. It is a fork of Jonathan Fox's [SqueezeDSP](https://github.com/Foxenfurter/SqueezeDSP), with its own DSP engine, upsampler and DSD decoder and encoder.
 
-![The SqueezeDSP page](images/overview.png)
+![The SqueezeDSP page on a desktop](images/overview.png)
 
 ## What it does
 
@@ -20,13 +20,13 @@
 | Output | 24-bit FLAC; 24-bit WAV for players that read a WAV header (4 GB per track at most: about 4 h at 44.1/48 kHz, 2 h at 88.2/96, 62 min at 176.4/192, 31 min at 352.8/384, 15 min at 705.6/768 kHz); or DSD (DSD64 to DSD512) for players that take native DSD |
 | Presets | Save, load and delete named settings |
 | Signal path | Shows what is playing, every stage, the processing speed and clipping |
-| Two interfaces | Our own web version, or a standard Material version; both work inside Material |
+| One page, every screen | Opens inside Material; the tabs down the left on a desktop or tablet, one column on a phone |
 
 ## Pages
 
 - [Installation](Installation) and [Getting started](Getting-started)
-- [The page](The-page): players, DSP on/off, signal path, saving, presets
-- The tabs: [DSP](DSP-tab) · [SRC](SRC-tab) · [PCM](PCM-tab) · [DSD](DSD-tab) · [PEQ](PEQ-tab) · [Convolution](Convolution-tab) · [Crossfeed](Crossfeed-tab)
+- [The page](The-page): layout, players, DSP Engine, clipping, signal path, saving, presets
+- The tabs: [DSP](DSP-tab) · [SRC](SRC-tab) · [PCM](PCM-tab) · [DSD](DSD-tab) · [PEQ](PEQ-tab) · [Convolution](Convolution-tab) · [Crossfeed](Crossfeed-tab) · [Debug](Debug-tab)
 - [Filter guide](Filter-guide)
 - [Limitations](Limitations)
 - [Troubleshooting](Troubleshooting)

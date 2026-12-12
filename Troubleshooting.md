@@ -30,7 +30,7 @@ If the speed is well above 1× and you still hear dropouts, the cause is more li
 
 ## Clipping
 
-The **Clipping** row in the signal path shows red dots: the output went past full scale. Lower the **Preamp** on the [DSP tab](DSP-tab), by about as much as your largest EQ boost.
+**Clipping** at the top of the page shows red dots: the output went past full scale. Lower the **Preamp** on the [DSP tab](DSP-tab), by about as much as your largest EQ boost.
 
 ## It sounds quieter than before
 
@@ -38,13 +38,13 @@ Expected when EQ, room correction or ReplayGain are in use: SqueezeDSP lowers th
 
 ## A UPnP or bridged player stops at the end of a track
 
-Turn on **Exact track length** (top of the page).
+Turn on **Exact length** on the [Debug tab](Debug-tab).
 
 ## Logs
 
 - **The engine's log**, `squeezedsp.log`, is in LMS's log folder (**Settings → Information** shows where). Each line names the player.
 - **In a browser:** `http://<your-server>:9000/squeezedsp/log` shows its last 300 lines, read-only. Add `?player=Living%20Room` (a player's name or id) for one player's lines, `lines=1000` for more (up to 5000), or `match=` to keep only lines holding a word: for example `/squeezedsp/log?player=Living%20Room&lines=1000`.
-- **Debug log** (in the signal path) adds the engine's detailed lines for every player from the next track. Turn it off again afterwards.
+- **Debug** (on the [Debug tab](Debug-tab)) adds the engine's detailed lines for every player from the next track. Turn it off again afterwards.
 - SqueezeDSP's own messages (setup, errors) are in LMS's **server log**: search it for `SqueezeDSP`.
 
-When asking for help, say which version you run (shown beside the title), the player, what is playing, and what the signal path shows.
+When asking for help, say which version you run (**Settings → Manage Plugins** shows it), the player, what is playing, and what the signal path shows.

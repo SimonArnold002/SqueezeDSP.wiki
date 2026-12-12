@@ -13,6 +13,7 @@
 - [PEQ tab](PEQ-tab)
 - [Convolution tab](Convolution-tab)
 - [Crossfeed tab](Crossfeed-tab)
+- [Debug tab](Debug-tab)
 - [Filter guide](Filter-guide)
 
 **Help**

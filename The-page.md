@@ -1,28 +1,39 @@
-![The top of the page](images/overview.png)
+![The SqueezeDSP page on a desktop](images/overview.png)
 
-## Top bar
+## Layout
 
-- **Title**, the player's name and the plugin's version. The dot beside them is green while the page is in touch with the server, and red (with the reason) when it is not.
-- **Classic interface** switches to the standard Material version (see [Getting started](Getting-started#two-interfaces)).
-- **Back** returns to Material. It is only there when the page is open on its own; inside Material, close the dialog instead.
+On a desktop, a laptop or a tablet on its side, the page has two cards side by side:
 
-Under the title, one button per player: choose which player's settings you are looking at. A greyed name is a player that is not connected.
+- **On the left:** **DSP Engine** (on or off for this player) and, under it, the tabs.
+- **On the right:** the chosen tab. Along the top: the info icon and the status dot, **Clipping** with **Clear**, and **Reset**.
 
-The page follows Material's light or dark theme, and fits a phone.
+On a phone, or any screen held upright, the page is one column: the info icon, the status dot and **Reset** at the top, then **Clipping**, **DSP Engine**, a row of tabs (swipe it, or use the arrow at its end, for the rest) and the chosen tab.
+
+![The page on a phone](images/phone.png)
+
+The page follows Material's light or dark theme.
 
 ![The page in the light theme](images/light.png)
 
-## DSP and Exact track length
+## The player
 
-- **DSP** turns all processing on or off for this player. Off, the player plays exactly as it would without SqueezeDSP: none of its rules are used. A new player starts with DSP off.
-- **Exact track length** sends each track's exact length at its start. This can help a UPnP or bridged player that gets stuck at the end of a track to move on. It is on by default; it belongs to the player, so a preset or Reset leaves it alone.
-- **Reset** puts this player's sound settings back to their defaults (preamp, EQ, FIR, crossfeed and the rest). It keeps how the player is fed: output, sample rate converter and DSD settings, and Exact track length.
+Inside Material, the settings are for the player named in the dialog's title (**SqueezeDSP • Living Room**): tap the title to switch to another player, and use Material's back arrow to close the page.
 
-## Signal path
+Opened on its own in a browser (`http://<your-server>:9000/squeezedsp`), the page has its own **Player** list instead, and on a phone a **Back** button to Material.
+
+## The top of the page
+
+- **The info icon** opens this wiki.
+- **The dot** is green while the page is in touch with the server, and red (with the reason) when it is not. **Saved** shows beside it for a moment after a save.
+- **Clipping** shows the last track's output peak (*None: peak −4.0 dBFS*, or *Clipped: peak +0.3 dBFS* in red), then one dot per recent track, oldest first: green fine, orange close to full scale, red clipped, pale too quiet. Lower the **Preamp** on the [DSP tab](DSP-tab) if you see red. **Clear** empties the list.
+- **DSP Engine** turns all processing on or off for this player. Off, the player plays exactly as it would without SqueezeDSP: none of its rules are used. A new player starts with DSP off.
+- **Reset** puts this player's sound settings back to their defaults (preamp, EQ, FIR, crossfeed and the rest). It keeps how the player is fed: output, sample rate converter and DSD settings, and **Exact length**.
+
+## Signal
 
 ![The signal path](images/signal-path.png)
 
-What the player is doing now, read from the server every two seconds:
+The **Signal** tab shows what the player is doing now, read from the server every two seconds:
 
 | Row | Shows |
 |---|---|
@@ -33,15 +44,14 @@ What the player is doing now, read from the server every two seconds:
 | **DSP** | The rate the DSP runs at, and its precision (64-bit float) |
 | **Output** | What goes to the player: FLAC or WAV, its bit depth and rate, or DSD and the modulator |
 | **Stages** | Each process in the chain (decode, DSP, encode) and its share of the whole server's CPU at real time |
-| **Clipping** | The last track's output peak, and one dot per recent track (oldest first): green fine, orange close to full scale, red clipped, pale too quiet. Lower the **Preamp** if you see red. **Clear Log** empties the list |
-| **Debug log** | Writes the engine's debug lines to `squeezedsp.log`, for every player, from the next track. Leave it off unless you are chasing a problem |
 
-If the signal path says *SqueezeDSP is not in this player's signal path*, see [Troubleshooting](Troubleshooting).
+If it says *SqueezeDSP is not in this player's signal path*, see [Troubleshooting](Troubleshooting).
 
 ## Tabs
 
 | Tab | For |
 |---|---|
+| **Signal** | What is playing and how (above) |
 | **Presets** | Saving and loading named settings (below) |
 | [**DSP**](DSP-tab) | Preamp, ReplayGain, delay, balance, width, loudness |
 | [**SRC**](SRC-tab) | The sample rate converter: upsampling to PCM or DSD |
@@ -50,8 +60,9 @@ If the signal path says *SqueezeDSP is not in this player's signal path*, see [T
 | [**PEQ**](PEQ-tab) | Parametric EQ, filter import, headphone EQ |
 | [**Convolution**](Convolution-tab) | Room correction with an FIR (impulse) file |
 | [**Crossfeed**](Crossfeed-tab) | Headphone crossfeed |
+| [**Debug**](Debug-tab) | The engine's debug log, and Exact length |
 
-The page remembers the tab you were on. While DSP is off for the player, each tab says so: its settings apply once DSP is on.
+The page remembers the tab you were on. While DSP is off for the player, each sound tab says so: its settings apply once DSP is on.
 
 ## Saving
 
@@ -73,4 +84,4 @@ A preset is a named copy of a player's settings, shared by every player.
 - **Save as** saves this player's current settings under the name you type.
 - **Delete** removes the chosen preset (it asks first).
 
-A preset leaves **Exact track length** as it is: that belongs to the player, not to the sound.
+A preset leaves **Exact length** as it is: that belongs to the player, not to the sound.
