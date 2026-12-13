@@ -28,6 +28,7 @@
 - [The page](The-page): layout, players, DSP Engine, clipping, signal path, saving, presets
 - The tabs: [DSP](DSP-tab) · [SRC](SRC-tab) · [PCM](PCM-tab) · [DSD](DSD-tab) · [PEQ](PEQ-tab) · [Convolution](Convolution-tab) · [Crossfeed](Crossfeed-tab) · [Debug](Debug-tab)
 - [Filter guide](Filter-guide)
+- How it works: [The upsampler](The-upsampler) · [DSP on DSD](DSP-on-DSD)
 - [Limitations](Limitations)
 - [Troubleshooting](Troubleshooting)
 

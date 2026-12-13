@@ -43,7 +43,7 @@ Each filter is named by its **shape**, **length** and **phase**: for example *Ga
 - **Phase:** Linear rings evenly before and after a sharp sound; Minimum has no ringing before it; Intermediate is in between; Intermediate 80% and 70% sit nearer linear.
 - **Length:** a short filter rings for the least time; a long one keeps more of the top of the band flat.
 
-None is "best": they are choices of character, to pick by ear. The **Filter guide** link beside them opens the [filter guide](Filter-guide), with each filter's figures.
+None is "best": they are choices of character, to pick by ear. The **Filter guide** link beside them opens the [filter guide](Filter-guide), with each filter's figures. How the upsampler is built: [The upsampler](The-upsampler).
 
 ## When the converter is not offered
 

@@ -32,6 +32,6 @@ With the converter on PCM or DSD, the converter decides, and this choice is grey
 
 **Native needs a fast computer:** a fast multi-core desktop Intel processor or an Apple Silicon Mac. A Mac mini (M-series) runs Native at DSD256 in and out at 2× real time. Watch **Processing speed** in the signal path: it must stay above 1×.
 
-The [filter guide](Filter-guide) has each choice's measured noise, ringing and speed.
+The [filter guide](Filter-guide) has each choice's measured noise, ringing and speed. How each step works: [DSP on DSD](DSP-on-DSD).
 
 Defaults are in bold.

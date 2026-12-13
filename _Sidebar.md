@@ -16,6 +16,10 @@
 - [Debug tab](Debug-tab)
 - [Filter guide](Filter-guide)
 
+**How it works**
+- [The upsampler](The-upsampler)
+- [DSP on DSD](DSP-on-DSD)
+
 **Help**
 - [Limitations](Limitations)
 - [Troubleshooting](Troubleshooting)
