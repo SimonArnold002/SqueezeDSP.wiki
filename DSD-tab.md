@@ -18,7 +18,7 @@ With the converter on PCM or DSD, the converter decides, and this choice is grey
 | Control | Choices | What it does |
 |---|---|---|
 | **Low-pass** | 24 kHz · **30 kHz** · 50 kHz · None | DSD carries strong noise above the audio band; the low-pass removes it before the DSP and the DAC see it. 30 kHz is recommended, 24 kHz is conservative, 50 kHz keeps more of the ultrasonics. None passes the noise on |
-| **Gain** | **0** · +6 dB | DSD plays 6 dB below PCM. +6 dB brings it level with your PCM tracks |
+| **Gain** | **0** · +6 dB | DSD plays 6 dB below PCM. +6 dB brings it level with your PCM tracks. Only for DSD going out as PCM: DSD to DSD keeps the file's own level |
 | **Integrator** | **Linear** · Intermediate · Minimum · Non-ringing | Only with the DSP rate **Native**: the shape of the low-pass at the DSD rate. Linear rings evenly before and after a sharp sound; Intermediate rings a little before; Minimum not at all before; Non-ringing never rings, with a gentle slope (3 dB down at the low-pass frequency) |
 
 ## Encoder
@@ -30,7 +30,9 @@ With the converter on PCM or DSD, the converter decides, and this choice is grey
 
 ![The DSD tab with the DSP rate Native](images/tab-dsd-native.png)
 
-**Native needs a fast computer:** a fast multi-core desktop Intel processor or an Apple Silicon Mac. A Mac mini (M-series) runs Native at DSD256 in and out at 2× real time. Watch **Processing speed** in the signal path: it must stay above 1×.
+**Native needs a fast computer:** a fast multi-core desktop Intel processor or an Apple Silicon Mac. A Mac mini (M-series) runs Native at DSD256 in and out at 2× real time. Watch **Processing speed** on the Signal tab: it must stay above 1×.
+
+**Native isn't used when DSD goes out at a lower rate than the file's** (the converter's **DSD rate** on the [SRC tab](SRC-tab) set below it): that track's DSP runs at 352.8 kHz. [When Native isn't used](DSP-on-DSD#when-native-isnt-used) says how to keep it.
 
 The [filter guide](Filter-guide) has each choice's measured noise, ringing and speed. How each step works: [DSP on DSD](DSP-on-DSD).
 

@@ -33,19 +33,18 @@ Opened on its own in a browser (`http://<your-server>:9000/squeezedsp`), the pag
 
 ![The signal path](images/signal-path.png)
 
-The **Signal** tab shows what the player is doing now, read from the server every two seconds:
+The **Signal** tab shows the track playing and what happens to it on its way to the player, read from the server every two seconds. It stays on the playing track until the next one starts:
 
 | Row | Shows |
 |---|---|
-| (track) | The title and artist playing, or *Not playing* / *Paused* |
-| **Processing speed** | How many times faster than real time SqueezeDSP is running. Anything above 1× keeps up; the higher, the more headroom your server has |
-| **Source** | The track's format, rate and bit depth |
-| **SRC** | The sample rate converter's filter and the rate it converts to, or *Bypassed* when the track is already at that rate |
-| **DSP** | The rate the DSP runs at, and its precision (64-bit float) |
+| (track) | The title and artist playing, or *Not playing*, *Paused* or *Buffering* (the server is waiting for the stream) |
+| **Processing speed** | How many times faster than real time SqueezeDSP is running, counting only its own work, so a stream that arrives slowly doesn't lower it. Anything above 1× keeps up; the higher, the more headroom your server has. Shown only while playing |
+| **Source** | The format, rate and bit depth SqueezeDSP takes in |
+| **SRC** | The sample rate converter's filter and the rate it converts to. Not shown when the track is already at that rate or the converter is off |
+| **DSP** | The parts that are on, in the order they run: Delay, Convolution, Loudness, PEQ, Headroom, Replay Gain, Balance, Width, Crossfeed, each gain with its value. A mono track has no Balance, Width or Crossfeed |
 | **Output** | What goes to the player: FLAC or WAV, its bit depth and rate, or DSD and the modulator |
-| **Stages** | Each process in the chain (decode, DSP, encode) and its share of the whole server's CPU at real time |
 
-If it says *SqueezeDSP is not in this player's signal path*, see [Troubleshooting](Troubleshooting).
+Each process's share of the server's CPU is on the [Debug tab](Debug-tab) (**Stages**). With DSP off for the player, the tab says *DSP is off for this player.* and nothing else. If a track plays and it shows no rows, see [Troubleshooting](Troubleshooting#the-signal-tab-shows-no-rows-while-a-track-plays).
 
 ## Tabs
 
@@ -72,7 +71,7 @@ The page remembers the tab you were on. While DSP is off for the player, each so
 
 ![A change waiting for Save](images/not-saved.png)
 
-Saving while a track plays re-opens it through the new settings, from where it was, so you hear the change at once.
+Saving while a track plays re-opens it through the new settings, from where it was, so you hear the change at once. A track that cannot seek (APE, MPEG-4 SLS, Musepack or MOV files, or a stream such as Radio Paradise interactive) starts again from the beginning ([Limitations](Limitations)).
 
 ## Presets
 

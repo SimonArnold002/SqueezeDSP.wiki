@@ -25,13 +25,13 @@ To add a band, choose its type beside **PEQ Bands** and press **Add**. Each band
 | **Q** | 0.1 to 20 | How wide the band is: below 1 is wide, high values are narrow (a notch) |
 | **Slope** | 0.05 to 1.2 | A shelf's steepness between the normal level and the shelf level: 0.3 is gentle, 1.0 steep |
 
-Each value has a slider and a number box; both wait for the tab's **Save**. Boosting with EQ raises peaks: lower the **Preamp** on the DSP tab by about the largest boost.
+Each value has a slider and a number box; both wait for the tab's **Save**. The engine lowers the level by the largest boost itself, so the **Preamp** stays at 0 unless **Clipping** at the top of the page shows red.
 
 ## Import Filters
 
 Drop a file on the box, or use **Choose REW or WAV File**:
 
-- **A filter text file** (`.txt`) from **Room EQ Wizard**, **AutoEQ** or **Equalizer APO**: the page shows its contents and asks before loading. Its bands and preamp replace the player's (waiting for **Save**); nothing else changes.
+- **A filter text file** (`.txt`) from **Room EQ Wizard**, **AutoEQ** or **Equalizer APO**: the page shows its contents and asks before loading. Its bands replace the player's and **Preamp** goes to 0 (waiting for **Save**); nothing else changes. The file's own preamp line is not used: the engine already lowers the level by the largest boost.
 - **An FIR WAV file** (`.wav`): imported into the server's impulse folder, after which you can choose it on the [Convolution tab](Convolution-tab).
 
 ## Headphone EQ

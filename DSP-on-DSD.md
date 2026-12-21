@@ -15,7 +15,7 @@ The two routes differ in the rate the DSP runs at. The **DXD route** (the defaul
 The DSP runs at 352.8 kHz (DXD), or at 176.4 kHz if that **DSP rate** is chosen to save CPU. These steps are SqueezeDSP's own decoder, used for DSF files. A DFF is decoded by ffmpeg and a WavPack DSD file by wvunpack; both then join this route at the DSP.
 
 1. **Decoder, first stage.** The DSD rate comes down to 352.8 kHz. The bits are read a byte at a time through lookup tables, which keeps it fast. This stage is flat to 80 kHz and removes everything that would fold back into the band, by 160 dB.
-2. **Decoder, second stage: the low-pass and gain.** One filter at 352.8 kHz removes DSD's noise above the **Low-pass** (24, **30** or 50 kHz, or None) and applies the **Gain** (**0** or +6 dB). Every choice stays flat to 20 kHz. With the DSP rate 176.4 kHz, the rate then halves.
+2. **Decoder, second stage: the low-pass and gain.** One filter at 352.8 kHz removes DSD's noise above the **Low-pass** (24, **30** or 50 kHz, or None) and, when the file goes out as PCM, applies the **Gain** (**0** or +6 dB). Every choice stays flat to 20 kHz. With the DSP rate 176.4 kHz, the rate then halves.
 3. **The DSP** runs on 64-bit floating-point samples at that rate, as for any PCM track.
 4. **The modulator** takes the result back up to the DSD rate and makes 1-bit DSD (below).
 
@@ -34,9 +34,28 @@ Native is a choice for fast computers; DXD stays the default. The music stays at
 
 Native brings its own integrator shapes, wider bands and the source's own rate out. It is a choice of character, not a claim that it measures better.
 
-**It is heavy.** On an Apple M3 with a FIR it runs DSD64 at 2.7× real time and DSD256 at 0.49×, which cannot keep up. A Mac mini M6 runs DSD256 at 2×. **Processing speed** in the signal path must stay above 1×.
+**It is heavy.** On an Apple M3 with a FIR it runs DSD64 at 2.7× real time and DSD256 at 0.49×, which cannot keep up. A Mac mini M6 runs DSD256 at 2×. **Processing speed** on the Signal tab must stay above 1×.
 
-**DSF files only.** A DFF or WavPack DSD file, or DSD out at a lower rate than the file's own, takes the DXD route.
+### When Native isn't used
+
+With the DSP rate on Native, these tracks still take the DXD route, with the DSP at 352.8 kHz:
+
+- **DFF and WavPack DSD files.** Native is for DSF files only.
+- **DSD out at a lower rate than the file's own.** The converter's **DSD rate** is lower than the file's: a DSD256 file going out as DSD64, for example. SqueezeDSP can keep the DSP's result at the file's DSD rate or raise it, but cannot yet bring it down to a lower DSD rate.
+
+| File | DSD rate out | The DSP runs at |
+|---|---|---|
+| DSD64 | DSD64 or higher | DSD64 (Native) |
+| DSD128 | DSD128 or higher | DSD128 (Native) |
+| DSD128 | DSD64 | 352.8 kHz |
+| DSD256 | DSD256 or higher | DSD256 (Native) |
+| DSD256 | DSD64 or DSD128 | 352.8 kHz |
+
+The track plays normally with all your DSP, but the **Integrator** setting has no part in it. The converter's DSD rate starts at DSD64, so check it if you use Native with DSD128 files and higher.
+
+**To keep Native for every DSF file,** set **DSD sources** to **Source rate** on the [SRC tab](SRC-tab), or choose a **DSD rate** at least as high as your files', if your player and DAC can play it.
+
+The **Signal** tab shows what a track is really getting: its **SRC** row says *Native* and the DSD rate, or 352.8 kHz.
 
 ## The modulator
 

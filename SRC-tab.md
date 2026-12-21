@@ -6,7 +6,7 @@ The **Sample Rate Converter** takes every track to a rate of your choosing befor
 | **PCM** | Every track, DSD included, goes to the player's top PCM rate |
 | **DSD** | Every PCM track is converted to DSD at the **DSD rate** you choose. What happens to DSD files is set by **DSD sources** (below). Only offered for players that play DSD natively |
 
-A track already at the target rate skips the converter (the signal path then says *Bypassed*).
+A track already at the target rate skips the converter (the Signal tab then shows no SRC row).
 
 ## Convert to PCM
 

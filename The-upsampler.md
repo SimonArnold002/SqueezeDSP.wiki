@@ -83,7 +83,7 @@ Going down, Half-band, Slow roll-off and Non-ringing run as Kaiser · Short in y
 - **True gapless.** At a track's end, the samples still inside the filters are handed to the next track. An album comes out bit for bit the same as one continuous file.
 - **Volume changes at a join.** Where ReplayGain differs between two tracks, the last track's tail keeps its own level.
 - **A rate change at a join.** Where the next track has a different source rate, the last track's tail plays out in full first, then the new track starts fresh.
-- **Already at the target rate:** the track skips the upsampler (the signal path says *Bypassed*).
+- **Already at the target rate:** the track skips the upsampler (the Signal tab shows no SRC row).
 - **Speed.** On Intel and AMD processors the engine works out four output samples at once (AVX2), with the same result. Designing the filter at the start of a track takes from almost nothing up to about a third of a second.
 
 ## Compared with SoX

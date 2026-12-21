@@ -2,7 +2,7 @@
 
 LMS's **Prefer native format** is on, so many tracks go to the player without the DSP. Press **Turn it off** on the bar.
 
-## "SqueezeDSP is not in this player's signal path"
+## The Signal tab shows no rows while a track plays
 
 Check, in order:
 
@@ -16,7 +16,7 @@ Check, in order:
 
 ## Dropouts
 
-Look at **Processing speed** in the signal path. Below 1× the server cannot keep up. Lighten the load, one step at a time:
+Look at **Processing speed** on the Signal tab. Below 1× the server cannot keep up. If it says *Buffering* instead, the server is waiting for the stream itself (a slow network or streaming service), not for SqueezeDSP. Lighten the load, one step at a time:
 
 - On the [SRC tab](SRC-tab), set a lower **Max rate**, or turn the converter **Off**.
 - Choose a **Short** upsampling filter.
@@ -24,13 +24,13 @@ Look at **Processing speed** in the signal path. Below 1× the server cannot kee
 - Use a shorter FIR filter on the [Convolution tab](Convolution-tab).
 - Use **PCM (WAV 24-bit)** output if your player takes it: it saves the FLAC encoding.
 
-**Stages** in the signal path shows which part uses the most.
+**Stages** on the [Debug tab](Debug-tab) shows which part uses the most.
 
 If the speed is well above 1× and you still hear dropouts, the cause is more likely the network or the player.
 
 ## Clipping
 
-**Clipping** at the top of the page shows red dots: the output went past full scale. Lower the **Preamp** on the [DSP tab](DSP-tab), by about as much as your largest EQ boost.
+**Clipping** at the top of the page shows red dots: the output went past full scale. The engine already lowers the level by your EQ's largest boost, so lower the **Preamp** on the [DSP tab](DSP-tab) a little at a time until the dots stay green or orange.
 
 ## It sounds quieter than before
 
@@ -47,4 +47,4 @@ Turn on **Exact length** on the [Debug tab](Debug-tab).
 - **Debug** (on the [Debug tab](Debug-tab)) adds the engine's detailed lines for every player from the next track. Turn it off again afterwards.
 - SqueezeDSP's own messages (setup, errors) are in LMS's **server log**: search it for `SqueezeDSP`.
 
-When asking for help, say which version you run (**Settings → Manage Plugins** shows it), the player, what is playing, and what the signal path shows.
+When asking for help, say which version you run (**Settings → Manage Plugins** shows it), the player, what is playing, and what the Signal tab shows.

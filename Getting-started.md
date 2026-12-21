@@ -10,7 +10,7 @@ Every way in opens the same page. Inside Material it fills Material's dialog; se
 
 1. **Choose the player.** Inside Material it is the one named in the dialog's title: tap the title to switch. Opened on its own, use the page's **Player** list.
 2. **Turn DSP Engine on.** A new player starts with it **off**, so it plays exactly as it would without SqueezeDSP.
-3. **Play something.** The **Signal** tab fills in: the track, each stage it goes through and how fast SqueezeDSP is running. If it says *SqueezeDSP is not in this player's signal path*, see [Troubleshooting](Troubleshooting).
+3. **Play something.** The **Signal** tab fills in: the track, each stage it goes through and how fast SqueezeDSP is running. If a track plays and it shows no rows, see [Troubleshooting](Troubleshooting#the-signal-tab-shows-no-rows-while-a-track-plays).
 4. **Set the sound** on the tabs: [DSP](DSP-tab), [PEQ](PEQ-tab), [Convolution](Convolution-tab), [Crossfeed](Crossfeed-tab). To change rate or format, use [SRC](SRC-tab), [PCM](PCM-tab) and [DSD](DSD-tab).
 5. **Save.** A switch or a choice button saves at once. A slider or a number waits for its tab's red **Save** (see [The page](The-page#saving)).
 
